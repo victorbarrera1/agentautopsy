@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>AgentAutopsy · Trace lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #10141b;
+      color: #eef2fa;
+      font: 15px system-ui;
+      margin: 0 auto;
+      padding: 4vw;
+      max-width: 1330px;
+    }
+    header,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      border-bottom: 1px solid #303947;
+      padding-bottom: 22px;
+    }
+    strong {
+      font-size: 21px;
+      margin-right: auto;
+    }
+    i,
+    small {
+      color: #77e2bd;
+    }
+    small {
+      font: 12px monospace;
+      letter-spacing: 1px;
+    }
+    h1 {
+      font-size: 36px;
+      letter-spacing: -1px;
+      margin: 40px 0 12px;
+    }
+    p {
+      color: #afbbcd;
+      line-height: 1.6;
+    }
+    button,
+    label {
+      cursor: pointer;
+      padding: 11px 15px;
+      border: 1px solid #384454;
+      border-radius: 8px;
+      background: #1b222e;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+    }
+    button:hover,
+    label:hover {
+      border-color: #77e2bd;
+    }
+    label {
+      background: #77e2bd;
+      color: #10261e;
+      font-weight: bold;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+    section,
+    aside {
+      min-width: 0;
+      background: #161c26;
+      border: 1px solid #303947;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    article {
+      display: grid;
+      gap: 8px;
+      max-height: 520px;
+      overflow: auto;
+    }
+    article > * {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 14px 10px;
+    }
+    span {
+      overflow-wrap: anywhere;
+      font: 14px monospace;
+    }
+    em {
+      display: block;
+      color: #a8b6cd;
+      font: 12px monospace;
+      margin-top: 8px;
+    }
+    b,
+    .diff {
+      color: #ffb18e;
+    }
+    .selected {
+      background: #352a29;
+      border-color: #ffb18e;
+    }
+    aside button {
+      width: 100%;
+      margin-top: 12px;
+    }
+    #detail {
+      white-space: pre-line;
+    }
+    input {
+      width: 1px;
+      opacity: 0;
+    }
+    label:focus-within {
+      outline: 2px solid white;
+    }
+    @media (max-width: 780px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 8px;
+      }
+      span {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <header>
+    <strong><i>◈</i> AgentAutopsy</strong><small>OFFLINE</small
+    ><button id="reset">Synthetic demo</button
+    ><label>↑ Import JSON<input type="file" id="file" /></label>
+  </header>
+  <h1 id="title"></h1>
+  <p id="summary"></p>
+  <p id="decision" role="status"></p>
+  <nav>
+    <button id="prev">← Previous</button><button id="next">Next →</button
+    ><button id="jump"></button>
+  </nav>
+  <main>
+    <section><article id="timeline"></article></section>
+    <aside>
+      <small>CAUSE HYPOTHESES</small>
+      <div id="ranking"></div>
+      <h3 id="step"></h3>
+      <p id="detail"></p>
+    </aside>
+  </main>
+  <p>
+    Import a JSON event array or a pair with reference and observed arrays.
+    Local memory only. Imported event names are masked. Scores indicate rule
+    priority.
+  </p>
+  <script src="engine.js"></script>
+  <script src="demo.js"></script>
+  <script src="ui.js"></script>
+</html>

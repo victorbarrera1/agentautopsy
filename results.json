@@ -1,0 +1,112 @@
+[
+  {
+    "system": "dataset",
+    "mode": "single",
+    "n": 50,
+    "one": 7,
+    "three": 20,
+    "location": 3,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": 5
+  },
+  {
+    "system": "dataset",
+    "mode": "paired",
+    "n": 50,
+    "one": 9,
+    "three": 22,
+    "location": 6,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": null
+  },
+  {
+    "system": "dataset_bookwriter",
+    "mode": "single",
+    "n": 50,
+    "one": 5,
+    "three": 20,
+    "location": 0,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": 5
+  },
+  {
+    "system": "dataset_bookwriter",
+    "mode": "paired",
+    "n": 50,
+    "one": 6,
+    "three": 19,
+    "location": 2,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": null
+  },
+  {
+    "system": "dataset_landingpage",
+    "mode": "single",
+    "n": 50,
+    "one": 11,
+    "three": 20,
+    "location": 6,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": 5
+  },
+  {
+    "system": "dataset_landingpage",
+    "mode": "paired",
+    "n": 50,
+    "one": 11,
+    "three": 23,
+    "location": 7,
+    "eligible": 45,
+    "baseline": 15,
+    "controlAlerts": null
+  },
+  {
+    "system": "dataset_recruitment",
+    "mode": "single",
+    "n": 50,
+    "one": 10,
+    "three": 20,
+    "location": 5,
+    "eligible": 45,
+    "baseline": 8,
+    "controlAlerts": 5
+  },
+  {
+    "system": "dataset_recruitment",
+    "mode": "paired",
+    "n": 50,
+    "one": 9,
+    "three": 22,
+    "location": 6,
+    "eligible": 45,
+    "baseline": 8,
+    "controlAlerts": null
+  },
+  {
+    "system": "dataset_socialmedia",
+    "mode": "single",
+    "n": 50,
+    "one": 5,
+    "three": 20,
+    "location": 5,
+    "eligible": 45,
+    "baseline": 0,
+    "controlAlerts": 5
+  },
+  {
+    "system": "dataset_socialmedia",
+    "mode": "paired",
+    "n": 50,
+    "one": 8,
+    "three": 21,
+    "location": 5,
+    "eligible": 45,
+    "baseline": 0,
+    "controlAlerts": null
+  }
+]

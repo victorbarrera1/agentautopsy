@@ -1,0 +1,25 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page = browser.new_page(viewport={'width':1250,'height':835})
+    page.goto('http://127.0.0.1:8094/')
+    assert '#3' in page.inner_text('#summary')
+    page.screenshot(path='demo.png',full_page=True)
+    page.click('#next')
+    assert '#4' in page.inner_text('#step')
+    page.locator('#ranking button').first.click()
+    assert '#3' in page.inner_text('#step')
+    page.set_input_files('#file','demo.json')
+    page.wait_for_selector('text=Private import')
+    assert 'stock.read' not in page.inner_text('body')
+    page.set_input_files('#file',dict(name='single.json',mimeType='application/json',buffer=b'[{"name":"<script>","status":"error"}]'))
+    page.wait_for_selector('text=Private import / Single')
+    assert 'First anomaly #1' in page.inner_text('#summary')
+    assert 'Alert' in page.inner_text('#decision')
+    page.set_input_files('#file',dict(name='slow.json',mimeType='application/json',buffer=b'[{"name":"slow","duration_ms":11000}]'))
+    page.wait_for_selector('text=Abstained')
+    assert page.locator('#ranking button').count()==0
+    page.click('#reset')
+    page.wait_for_selector('text=Synthetic · Inventory check')
+    browser.close()
